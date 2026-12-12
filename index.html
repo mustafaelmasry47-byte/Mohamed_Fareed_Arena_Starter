@@ -12,18 +12,18 @@
 <header class="topbar">
   <a class="brand" href="#"><span class="brand-mark">MFA</span><span>MOHAMED FAREED <b>ARENA</b></span></a>
   <nav><a href="#teams-section">الفرق واللاعبون</a><a href="#matches">المباريات</a><a href="#table">الترتيب</a><a href="#weekly-award">أفضل لاعب في الأسبوع</a><a href="#leaders">إحصائيات البطولة</a></nav>
-  <div class="notice-wrap">
-    <button class="notice-trigger" id="notice-trigger" type="button" aria-expanded="false" aria-controls="public-notice">
-      <span class="notice-trigger-label">تنويه هام</span><span class="notice-alert" aria-hidden="true">!</span>
-    </button>
-    <div class="notice-popover" id="public-notice" hidden role="dialog" aria-labelledby="notice-title">
-      <div class="notice-popover-head"><strong id="notice-title">تنويه هام</strong><button class="notice-close" id="notice-close" type="button" aria-label="إغلاق">×</button></div>
-      <p>نحيطكم علمًا بأن دوري مدرسة محمد فريد متوقف مؤقتًا، وسيتم الإعلان عن موعد استئناف المباريات قريبًا إن شاء الله.</p>
-      <span class="notice-signature">مع خالص تحياتي،<br>أمين الإدارة</span>
-    </div>
-  </div>
   <a class="admin-link" href="admin.html">دخول الإدارة</a>
 </header>
+<div class="public-notice-widget">
+  <button class="notice-trigger" id="notice-trigger" type="button" aria-expanded="false" aria-controls="public-notice">
+    <span>تنويه هام</span><span class="notice-alert" aria-hidden="true">!</span><span class="notice-chevron" aria-hidden="true">⌄</span>
+  </button>
+  <div class="notice-popover" id="public-notice" hidden role="dialog" aria-labelledby="notice-title">
+    <div class="notice-popover-head"><span class="notice-mark">!</span><strong id="notice-title">تنويه هام للجمهور</strong><button class="notice-close" id="notice-close" type="button" aria-label="إغلاق">×</button></div>
+    <p>نحيطكم علمًا بأن دوري مدرسة محمد فريد متوقف مؤقتًا، وسيتم الإعلان عن موعد استئناف المباريات قريبًا إن شاء الله.</p>
+    <span class="notice-signature">مع خالص تحياتي،<br>أمين الإدارة</span>
+  </div>
+</div>
 <script>
 (() => {
   const trigger = document.getElementById('notice-trigger');
@@ -37,7 +37,7 @@
   trigger.addEventListener('click', () => setOpen(panel.hidden));
   close.addEventListener('click', () => setOpen(false));
   document.addEventListener('click', (event) => {
-    if (!panel.hidden && !event.target.closest('.notice-wrap')) setOpen(false);
+    if (!panel.hidden && !event.target.closest('.public-notice-widget')) setOpen(false);
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') setOpen(false);
